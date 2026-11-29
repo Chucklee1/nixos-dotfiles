@@ -20,7 +20,6 @@
         plymouth.plymouth-minecraft-theme.enable = true;
         # quiet boot
         consoleLogLevel = 3;
-        initrd.verbose = false;
         kernelParams = [
           "quiet"
           "udev.log_level=3"

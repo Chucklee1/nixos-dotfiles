@@ -16,7 +16,8 @@
   home = [
     ({user, ...}: {
       home = {
-        stateVersion = "26.05";
+        stateVersion = "26.11";
+        enableNixpkgsReleaseCheck = false;
         username = user;
         homeDirectory =
           extlib.darwinOrLinux

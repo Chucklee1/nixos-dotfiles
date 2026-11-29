@@ -159,7 +159,7 @@
             always-center-single-column = false;
           };
           # disable annoying hot-corners
-          gestures.hot-corners.enable = false;
+          gestures.hot-corners = null;
 
           layer-rules = [
             {

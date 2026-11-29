@@ -29,6 +29,7 @@ base0F #5e81ac
       stylix = {
         enable = true;
         autoEnable = true;
+        enableReleaseChecks = false;
         image = "${self}/assets/wallpaper/nordest.png";
         base16Scheme = "${pkgs.base16-schemes}/share/themes/nord.yaml";
         polarity = "dark";
