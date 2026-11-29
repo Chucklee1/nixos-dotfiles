@@ -22,6 +22,8 @@ with mod; {
     programs.yazi
 
     theming.stylix
+
+    virt.podman
   ];
   extraConfig = [
     "${inputs.nixpkgs}/nixos/modules/virtualisation/qemu-vm.nix"
@@ -29,15 +31,13 @@ with mod; {
     {
       services.getty.autologinUser = "goat";
       security.sudo.wheelNeedsPassword = false;
-      nix.settings = {
-        substituters = ["https://cache.nixos-cuda.org"];
-        trusted-public-keys = ["cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="];
-      };
     }
     {
       virtualisation.cores = 8;
       virtualisation.memorySize = 16384;
       virtualisation.graphics = false;
+      virtualisation.diskImage = "/var/lib/libvirt/images/nixos.qcow2";
+      virtualisation.diskSize = 50000;
       virtualisation.sharedDirectories = {
         repos = {
           source = "/home/goat/Repos";
@@ -51,8 +51,8 @@ with mod; {
       };
 
       virtualisation.qemu.options = [
-        "-drive"
-        "file=/var/lib/libvirt/images/nixos.img,format=raw,if=virtio,cache=none,aio=native"
+        # "-drive"
+        # "file=/var/lib/libvirt/images/nixos.img,format=raw,if=virtio,cache=none,aio=native"
         "-device vfio-pci,host=0a:00.0,multifunction=on"
         "-device vfio-pci,host=0a:00.1"
         "-netdev user,id=net0,hostfwd=tcp::2222-:22,hostfwd=tcp::11434-:11434"
@@ -67,6 +67,7 @@ with mod; {
     }
     # gpu/cuda stuff
     ({
+      lib,
       config,
       pkgs,
       ...
@@ -80,7 +81,7 @@ with mod; {
       boot.blacklistedKernelModules = ["nouveau"];
 
       hardware.graphics.enable = true;
-      services.xserver.videoDrivers = ["nvidia"];
+      services.xserver.videoDrivers = lib.mkOverride 5 ["nvidia"];
       hardware.nvidia = {
         branch = "production";
         package = config.boot.kernelPackages.nvidiaPackages.stable;
@@ -99,17 +100,15 @@ with mod; {
         gnumake
         gcc
 
-        ffmpeg-full
-
         python314
         uv
 
         ffmpeg
         fmt.dev
 
-        cudaPackages.cuda_cudart
-        cudatoolkit
-        cudaPackages.cudnn
+        # cudaPackages.cuda_cudart
+        # cudatoolkit
+        # cudaPackages.cudnn
 
         libGLU
         libGL
@@ -123,15 +122,6 @@ with mod; {
         zlib
         ncurses
       ];
-
-      environment.variables = {
-        LD_LIBRARY_PATH = "${config.hardware.nvidia.package}/lib:$LD_LIBRARY_PATH";
-        CUDA_PATH = "${pkgs.cudatoolkit}";
-        EXTRA_LDFLAGS = "-L/lib -L${config.hardware.nvidia.package}/lib";
-        EXTRA_CCFLAGS = "-I/usr/include";
-        CMAKE_PREFIX_PATH = "${pkgs.fmt.dev}:$CMAKE_PREFIX_PATH";
-        PKG_CONFIG_PATH = "${pkgs.fmt.dev}/lib/pkgconfig:$PKG_CONFIG_PATH";
-      };
     })
   ];
 }
