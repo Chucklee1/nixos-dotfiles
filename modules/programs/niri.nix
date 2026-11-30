@@ -111,10 +111,6 @@
       }: {
         programs.niri.settings = with config.lib.niri.actions; let
           vms = machine == "umbra" || machine == "arm-vmware";
-          mod =
-            if vms
-            then "Alt"
-            else "Mod";
           # helpers
           get = pkg: lib.getExe pkgs.${pkg};
           sh = x: {action = spawn-sh x;};
@@ -141,6 +137,9 @@
           };
 
           # input
+          input.mod-key = if vms
+            then "Alt"
+            else "Super";
           input.keyboard.xkb.options = "ctrl:nocaps";
           input.keyboard.numlock = true;
           input.mouse.accel-speed = 0.0;
@@ -159,7 +158,12 @@
             always-center-single-column = false;
           };
           # disable annoying hot-corners
-          gestures.hot-corners = null;
+          gestures.hot-corners = {
+            bottom-left = false;
+            bottom-right = false;
+            top-left = false;
+            top-right = false;
+          };
 
           layer-rules = [
             {
@@ -201,13 +205,14 @@
           # keybinds
           binds = {
             # programs
-            "${mod}+Return" = sh "${vars.TERMINAL or "alacritty"}";
-            "${mod}+E" = sh "${vars.EDITOR or "emacseditor"}";
-            "${mod}+Shift+B" = sh "${vars.BROWSER or "firefox"}";
-            "${mod}+Space" = sh "wmenuScript";
-            "${mod}+Shift+L" = sh "swaylock";
-            "${mod}+Shift+C" = sh "${get "wl-color-picker"}";
-            "${mod}+W" = sh "toggleWaybar";
+            "Mod+Return" = sh "${vars.TERMINAL or "alacritty"}";
+            "Mod+E" = sh "${vars.EDITOR or "emacseditor"}";
+            "Mod+Shift+B" = sh "${vars.BROWSER or "firefox"}";
+            "Mod+Space" = sh "wmenuScript";
+            "XF86Search" = sh "wmenuScript";
+            "Mod+Shift+L" = sh "swaylock";
+            "Mod+Shift+C" = sh "${get "wl-color-picker"}";
+            "Mod+W" = sh "toggleWaybar";
 
             # media keys
             "XF86AudioRaiseVolume" = sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+";
@@ -220,43 +225,45 @@
             "XF86MonBrightnessDown" = sh "${get "brightnessctl"} set 5%-";
             "XF86KbdBrightnessUp" = sh "${get "brightnessctl"} --device=smc::kbd_backlight set 10%+";
             "XF86KbdBrightnessDown" = sh "${get "brightnessctl"} --device=smc::kbd_backlight set 10%-";
-            # screenshot
+            # builtin misc actions
             "Print".action.screenshot = [];
-            "${mod}+Print".action.screenshot-window = [];
+            "Mod+Print".action.screenshot-window = [];
+            "XF86Explorer".action.toggle-overview = [];
+            "Mod+Shift+slash".action.show-hotkey-overlay = [];
             # quits
-            "${mod}+Q".action.close-window = [];
-            "Ctrl+${mod}+BackSpace" = sh "systemctl suspend";
-            "Ctrl+${mod}+Delete".action.quit = [];
-            "Ctrl+Shift+${mod}+Delete".action.quit = {skip-confirmation = true;};
+            "Mod+Q".action.close-window = [];
+            "Ctrl+Mod+BackSpace" = sh "systemctl suspend";
+            "Ctrl+Mod+Delete".action.quit = [];
+            "Ctrl+Shift+Mod+Delete".action.quit = {skip-confirmation = true;};
 
             # moving
-            "${mod}+Up".action.focus-window-or-workspace-up = [];
-            "${mod}+Down".action.focus-window-or-workspace-down = [];
-            "${mod}+Shift+Up".action.move-window-up-or-to-workspace-up = [];
-            "${mod}+Shift+Down".action.move-window-down-or-to-workspace-down = [];
-            "${mod}+Left".action.focus-column-left = [];
-            "${mod}+Right".action.focus-column-right = [];
-            "${mod}+Shift+Left".action.move-column-left = [];
-            "${mod}+Shift+Right".action.move-column-right = [];
+            "Mod+Up".action.focus-window-or-workspace-up = [];
+            "Mod+Down".action.focus-window-or-workspace-down = [];
+            "Mod+Shift+Up".action.move-window-up-or-to-workspace-up = [];
+            "Mod+Shift+Down".action.move-window-down-or-to-workspace-down = [];
+            "Mod+Left".action.focus-column-left = [];
+            "Mod+Right".action.focus-column-right = [];
+            "Mod+Shift+Left".action.move-column-left = [];
+            "Mod+Shift+Right".action.move-column-right = [];
 
             # column width - using = since + needs shift
-            "${mod}+Minus".action = set-column-width "-10%";
-            "${mod}+Equal".action = set-column-width "+10%";
-            "${mod}+Shift+Minus".action = set-column-width "-1%";
-            "${mod}+Shift+Equal".action = set-column-width "+1%";
-            "${mod}+Ctrl+Minus".action = set-window-height "-10%";
-            "${mod}+Ctrl+Equal".action = set-window-height "+10%";
+            "Mod+Minus".action = set-column-width "-10%";
+            "Mod+Equal".action = set-column-width "+10%";
+            "Mod+Shift+Minus".action = set-column-width "-1%";
+            "Mod+Shift+Equal".action = set-column-width "+1%";
+            "Mod+Ctrl+Minus".action = set-window-height "-10%";
+            "Mod+Ctrl+Equal".action = set-window-height "+10%";
             # window presets
-            "${mod}+R".action.switch-preset-column-width = [];
-            "${mod}+M".action.expand-column-to-available-width = [];
-            "${mod}+Ctrl+M".action.maximize-column = [];
-            "${mod}+Shift+M".action.fullscreen-window = [];
-            "${mod}+Period".action.consume-or-expel-window-right = [];
-            "${mod}+Comma".action.consume-or-expel-window-left = [];
+            "Mod+R".action.switch-preset-column-width = [];
+            "Mod+M".action.expand-column-to-available-width = [];
+            "Mod+Ctrl+M".action.maximize-column = [];
+            "Mod+Shift+M".action.fullscreen-window = [];
+            "Mod+Period".action.consume-or-expel-window-right = [];
+            "Mod+Comma".action.consume-or-expel-window-left = [];
             # layouts
-            "${mod}+t".action.toggle-column-tabbed-display = [];
-            "${mod}+f".action.switch-focus-between-floating-and-tiling = [];
-            "${mod}+Shift+f".action.toggle-window-floating = [];
+            "Mod+t".action.toggle-column-tabbed-display = [];
+            "Mod+f".action.switch-focus-between-floating-and-tiling = [];
+            "Mod+Shift+f".action.toggle-window-floating = [];
           };
         };
       })
