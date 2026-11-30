@@ -80,6 +80,7 @@
         alsa-utils
         playerctl
         libnotify
+        usbutils
       ];
       programs.dconf.enable = true;
       services = {
