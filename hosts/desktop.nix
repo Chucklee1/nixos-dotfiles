@@ -148,6 +148,8 @@ with mod; {
         options kvmfr static_size_mb=32
       '';
 
+      hardware.keyboard.qmk.enable = true;
+      hardware.keyboard.qmk.keychronSupport = true;
       services.udev.extraRules = ''
         SUBSYSTEM=="kvmfr", OWNER="${user}", GROUP="kvm", MODE="0660"
       '';
@@ -302,4 +304,3 @@ with mod; {
 #     }
 #   '';
 # }
-
