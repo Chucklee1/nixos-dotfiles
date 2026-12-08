@@ -137,7 +137,8 @@
           };
 
           # input
-          input.mod-key = if vms
+          input.mod-key =
+            if vms
             then "Alt"
             else "Super";
           input.keyboard.xkb.options = "ctrl:nocaps";
