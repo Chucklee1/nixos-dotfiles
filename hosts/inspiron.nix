@@ -12,6 +12,7 @@ with mod; {
     programs.nixvim
     programs.git
     programs.yazi
+    programs.emacs
 
     software.dev
 
