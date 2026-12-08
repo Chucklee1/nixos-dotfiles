@@ -19,8 +19,6 @@ with mod; {
     programs.waybar
     programs.yazi
 
-    games.steam
-
     software.dev
     software.texlive
 
@@ -45,13 +43,16 @@ with mod; {
 
     theming.stylix
     theming.blockgame
+
+    virt.podman
+    virt.qemu
   ];
 
   extraConfig = [
     inputs.disko.nixosModules.default
     (import ../assets/disko/emphereal.nix {device = "/dev/nvme0n1";})
     {
-      boot.initrd.supportedFilesystems = ["nfs" "btrfs"];
+      boot.initrd.supportedFilesystems = ["btrfs"];
       boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
       boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usb_storage" "sd_mod"];
@@ -84,6 +85,7 @@ with mod; {
         persist = {
           system.directories = ["/var/lib/tailscale"];
           user.directories = [
+            "Pictures"
             ".local/share/zoxide"
             ".local/share/direnv"
             ".local/state/syncthing"
