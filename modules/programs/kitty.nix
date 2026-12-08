@@ -4,8 +4,11 @@
       programs.kitty = {
         enable = true;
         settings = {
-          cursor_shape = "beam";
+          # disable blinking
+          cursor_blink_interval = 0;
           confirm_os_window_close = 0;
+          enable_audio_bell = "no";
+          cursor_shape = "beam";
           tab_bar_edge = "bottom";
           tab_bar_style = "separator";
           tab_separator = "\"\"";
