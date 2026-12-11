@@ -221,6 +221,7 @@ with mod; {
         picard
         qbittorrent
         teams-for-linux
+        zoom-us
       ];
 
       networking.firewall.allowedTCPPorts = [2234 2242];
@@ -252,10 +253,12 @@ with mod; {
 
       # symlink setup on login
       home-manager.users.${user} = {
-        # slow transition from lazygit and yazi to full emacs...
-        programs.fish.shellAliases = {
-          gg = "emacsclient -nw --eval '(magit)'";
+        # actually open zoom apps
+        xdg.mimeApps.defaultApplications = {
+          "x-scheme-handler/zoommtg" = "Zoom.desktop";
+          "x-scheme-handler/zoomus" = "Zoom.desktop";
         };
+
         programs.fish.loginShellInit = ''
           sln $HOME/Repos/nixos-dotfiles $HOME/
           sln $HOME/Repos/nixos-dotfiles/pkgs/emacs/config.el $HOME/.emacs.d/init.el
@@ -304,4 +307,3 @@ with mod; {
 #     }
 #   '';
 # }
-
