@@ -14,6 +14,7 @@ with mod; {
     programs.discord
     programs.nixvim
     programs.git
+    programs.jujutsu
     programs.kitty
     programs.niri
     programs.waybar

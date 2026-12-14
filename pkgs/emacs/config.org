@@ -630,6 +630,12 @@ Cape integration with yansnippets
 
 * Late Load
 ** Git
+*** Jujutsu
+#+begin_src elisp
+  (use-package majutsu)
+  ;; required by majutsu
+  (use-package plz)
+#+end_src
 *** Magit
 #+begin_src elisp
   (use-package magit

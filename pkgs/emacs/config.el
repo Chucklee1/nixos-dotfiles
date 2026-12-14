@@ -494,6 +494,10 @@
   :config
   (add-to-list 'completion-at-point-functions #'yasnippet-capf))
 
+(use-package majutsu)
+;; required by majutsu
+(use-package plz)
+
 (use-package magit
   :custom (magit-diff-refine-hunk (quote all)) ;; Shows inline diff
   :config (define-key transient-map (kbd "<escape>") 'transient-quit-one)) ;; Make escape quit magit prompts
