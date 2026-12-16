@@ -349,6 +349,7 @@
 ;; real languages
 ;; MAKE SURE TO SET JAVA_HOME
 (use-package eglot-java)
+(use-package kotlin-ts-mode)
 
 (use-package nix-ts-mode :mode "\\.nix\\'")
 (with-eval-after-load 'eglot

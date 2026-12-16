@@ -17,5 +17,6 @@ emacsWithPackagesFromUsePackage {
   extraEmacsPackages = epkgs: [
     epkgs.treesit-grammars.with-all-grammars
     tree-sitter-grammars.tree-sitter-kdl
+    tree-sitter-grammars.tree-sitter-kotlin
   ];
 }

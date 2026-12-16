@@ -438,6 +438,7 @@ my system vs using a shell.
   ;; real languages
   ;; MAKE SURE TO SET JAVA_HOME
   (use-package eglot-java)
+  (use-package kotlin-ts-mode)
 #+end_src
 ** Nix
 #+begin_src elisp
