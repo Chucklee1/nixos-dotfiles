@@ -8,6 +8,7 @@ with mod; {
     programs.emacs
     programs.nixvim
     programs.git
+    programs.jujutsu
     programs.kitty
     programs.niri
     programs.obs
