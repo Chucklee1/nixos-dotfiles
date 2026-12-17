@@ -1,0 +1,30 @@
+* nixos-dotfiles
+
+- Personal dotfiles for my machines
+- Making this repo public for reference, and comments if anyone see's anything that looks
+  wrong (there are a lot of issues with this config & my setup, so beware)
+- Credits to ~~stolen~~ taken functions from sodiboos config at <github.com:sodiboo/system>
+
+** machines:
+| name     | system/platform            | desc          |
+|----------+----------------------------+---------------|
+| desktop  | x86-64-linux               | personal      |
+| laptop   | x86-64-linux               | work & school |
+| umbra    | x86-64-linux               | vm for cuda   |
+| inspiron | x86-64-linux               | server        |
+| macbook  | aarch64-darwin (m4 silcon) | idk           |
+| armvm    | aarch64-linux              | another vm    |
+- note that umbra is my non-gui vm and armvm is the gui one.
+- On MacOS vmware works best for armvm, unless you want to pay
+  for Parallel Desktop... Otherwise qemu is the way to go
+
+** TODO:
+- Project "de-overcomplicate dotfiles":
+    - [ ] Find replacement for horrid recursiveMerge in libs.nix
+    - [ ] Switch over to home-manager niri config
+    - [ ] Isolate (mostly) macbook config from the rest to avoid darwin-compatability issues
+- [ ] Replace impure system reference in flake/libs.nix
+- [ ] Maybe use Vim if I can get cursor changing consistant (Nixvim is too bloated for my use case)
+- Hopes & Dreams:
+    - [X] Continue to be as indecisive as possible
+    - [ ] Make neovim not look like poop
