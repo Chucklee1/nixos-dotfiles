@@ -58,6 +58,7 @@
           # misc
           age
           calc
+          file
           git
           wget
           nurl

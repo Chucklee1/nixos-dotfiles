@@ -2,7 +2,6 @@
   nix = [
     ({pkgs, ...}: {
       environment.systemPackages = with pkgs; [
-        file # for mo2-lint
         mo2-lint
         steam-run
         zenity
