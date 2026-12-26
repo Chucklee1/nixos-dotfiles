@@ -22,7 +22,6 @@
       sources = [
         {name = "async-path";}
         {name = "emoji";}
-        {name = "nvim_lsp";}
         {name = "treesitter";}
       ];
     };
