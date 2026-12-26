@@ -1,10 +1,11 @@
 {
   nix = [
-    ({pkgs, ...}: {
+    ({pkgs, npkgs, ...}: {
       environment.systemPackages = with pkgs; [
         mo2-lint
         steam-run
         zenity
+        npkgs.r2modman
       ];
       programs.gamemode = {
         enable = true;
