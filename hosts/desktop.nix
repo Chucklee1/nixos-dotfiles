@@ -198,7 +198,6 @@ with mod; {
             ".cache/zen"
             ".config/discord"
             ".config/fluorine"
-            ".config/listenbrainz-mpd"
             ".config/mo2-lint"
             ".config/nicotine"
             ".config/obs-studio"
@@ -273,6 +272,10 @@ with mod; {
           for it in /opt/Games/*
             sln $it $HOME/.local/share/
           end
+
+          sln /opt/Games/r2modman/data $HOME/.config/r2modman
+          sln /opt/Games/r2modman/local $HOME/.config/r2modmanPlus-local
+
 
 
           if test -f $HOME/.local/share/fluorine/bin/fluorine-manager
