@@ -18,6 +18,7 @@
         libX11
         libxcb
         libxkbcommon
+        fontconfig.lib
         nss
         nspr
         stdenv.cc.cc.lib # libstdc++
