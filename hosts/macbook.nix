@@ -32,7 +32,11 @@ with mod; {
     shell.fish
   ];
   extraConfig = [
-    ({user, ...}: {
+    ({
+      user,
+      spkgs,
+      ...
+    }: {
       # nix issue fix
       nix.settings.auto-optimise-store = false;
 
@@ -66,6 +70,7 @@ with mod; {
         # better than macs crappy ones
         coreutils
         gnused
+        gnutar
       ];
 
       # symlink nix & home manager apps to /Applications
@@ -128,18 +133,35 @@ with mod; {
         };
 
         taps = [
-          "apple/apple"
-          "nohajc/anylinuxfs"
-          "fenio/tap"
+          {
+            name = "apple/apple";
+            trusted = true;
+          }
+          {
+            name = "nohajc/anylinuxfs";
+            trusted = true;
+          }
+          {
+            name = "fenio/tap";
+            trusted = true;
+          }
+          {
+            name = "Sikarugir-App/sikarugir";
+            trusted = true;
+          }
         ];
 
         brews = [
           "anylinuxfs"
         ];
         casks = [
-          "blackhole-2ch"
-          "zoom"
           "anylinuxfs-gui"
+          "blackhole-2ch"
+          "musicbrainz-picard"
+          "utm"
+          "steam"
+          "sikarugir"
+          "zoom"
         ];
       };
     }

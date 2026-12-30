@@ -16,7 +16,6 @@
           bash-language-server
           lua-language-server
           haskell-language-server
-          marksman
           nixd
           python3Packages.python-lsp-server
           typescript-language-server
@@ -64,6 +63,7 @@
           nurl
         ]
         ++ (extlib.armOrNot [
+          marksman
           rar
         ] []);
     })
