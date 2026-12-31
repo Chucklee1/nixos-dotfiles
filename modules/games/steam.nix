@@ -1,6 +1,10 @@
 {
   nix = [
-    ({pkgs, npkgs, ...}: {
+    ({
+      pkgs,
+      npkgs,
+      ...
+    }: {
       environment.systemPackages = with pkgs; [
         mo2-lint
         steam-run

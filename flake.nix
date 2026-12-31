@@ -3,7 +3,7 @@
   inputs = {
     # ---- main pkg providers ----
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-newer.url = "github:NixOS/nixpkgs?rev=c27cdad491a991b11ed731760aa2ef8db0cb0410";
+    nixpkgs-newer.url = "github:NixOS/nixpkgs?rev=3dbb9b7121ffb2774c490677e40cea3fc14e08d0";
     # for tailscale
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
     home-manager.url = "github:nix-community/home-manager";
