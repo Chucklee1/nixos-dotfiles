@@ -1,8 +1,8 @@
 {
   nix = [
-    ({pkgs, ...}: {
+    ({pkgs, npkgs, ...}: {
       environment.systemPackages = [
-        pkgs.openmw
+        npkgs.openmw
         (pkgs.momw-tools-pack.override {generateFishCompletions = true;})
       ];
     })
