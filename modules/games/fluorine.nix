@@ -18,11 +18,12 @@
         libX11
         libxcb
         libxkbcommon
-        fontconfig.lib
+        fontconfig
         nss
         nspr
         stdenv.cc.cc.lib # libstdc++
         wayland
+        expat
       ];
     })
   ];
